@@ -1,0 +1,29 @@
+# Le um numero n e imprime n! (fatorial)
+#rodar echo 5 | python interpretador.py exemplos\fatorial.txt
+READ            # le n da entrada
+STORE n
+PUSH 1
+STORE resultado
+
+loop:
+    LOAD n
+    JZ fim          # se n == 0, termina
+
+    # resultado = resultado * n
+    LOAD resultado
+    LOAD n
+    MUL
+    STORE resultado
+
+    # n = n - 1
+    LOAD n
+    PUSH 1
+    SUB
+    STORE n
+
+    JMP loop
+
+fim:
+LOAD resultado
+PRINT
+HALT
